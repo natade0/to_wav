@@ -1,0 +1,13 @@
+* text=auto
+
+# Windows batch files must use CRLF to avoid label jump issues
+*.bat text eol=crlf
+
+# PowerShell scripts use CRLF (keep UTF-8 BOM as committed)
+*.ps1 text eol=crlf
+
+# Documentation
+*.txt text eol=crlf
+
+# Binary archives
+*.zip binary
