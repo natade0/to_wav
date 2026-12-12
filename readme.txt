@@ -1,25 +1,109 @@
-# to_wav
+to_wav - メディアファイルWAV変換ツール
+========================================
 
-This software is a Windows tool to convert media files to wav files.
+【ソフト名】
+to_wav
 
-このソフトウェアはメディアファイルをwavファイルへ変換するWindows用ツールです。
+【バージョン】
+1.0.0
 
-# How to use
+【作者】
+なたで
 
-Select the media file you want to convert and drag & drop it into "to_wav.bat" to generate a wav file with the same file name in that directory.
+【連絡先】
+natade3@gmail.com
+https://x.com/natadea
 
-変換したいメディアファイルを選択して「to_wav.bat」にドラッグ&ドロップすると、そのディレクトリ内に同じファイル名のwavファイルが生成されます。
+【概要】
+ドラッグ＆ドロップでメディアファイルをWAVファイルへ変換するWindows用ツール
 
-# Notes
+【内容説明】
+to_wavは、動画や音声などのメディアファイルをWAV形式へ変換するための
+無料のWindows用ツールです。
 
-This software uses GPL's ffmpeg as an external application using exec and is distributed as two separate programs with the calling batch file.
+変換したいメディアファイルを選択して「to_wav.bat」にドラッグ＆ドロップ
+するだけで、元のファイルと同じフォルダ内に同じファイル名のWAVファイルを
+生成します。
 
-本ソフトはexecを使用してGPLのffmpegを外部アプリケーションとして使用しており、呼び出し元のバッチファイルと2つの別々のプログラムとして配布しております。
+変換処理はPC内で完結し、メディアファイルを外部サーバーへ送信することは
+ありません。初回実行時には同梱のFFmpeg（ZIP）を自動で展開して利用します。
 
-ffmpegのソースコードは以下で配布しております。
+【主な機能】
+・FFmpegが対応する各種メディアファイル（動画・音声など）からWAV形式への変換
+・ドラッグ＆ドロップによるシンプルな変換操作
+・映像ストリームを除外し、音声のみを抽出してWAV出力
+・出力形式：WAV（リニアPCM 16bit / pcm_s16le、ステレオ 2ch、サンプリングレート 44.1kHz）
+・元ファイルと同じフォルダに同じファイル名（拡張子 .wav）で出力
+・初回実行時の同梱FFmpeg（lib\ffmpeg.zip）自動展開
 
+※メディアファイルの形式やコーデックによっては、変換できない場合があります。
+
+【動作環境】
+対応OS：Windows 10 / Windows 11（64bit）
+
+同梱のFFmpegはWindows 64bitビルド（win64）を使用しています。
+初回実行時のZIP展開にWindows標準搭載のPowerShellを使用します。
+
+【インストール・起動方法】
+アーカイブを展開し、変換したいメディアファイルを to_wav.bat に
+ドラッグ＆ドロップしてください。
+セットアッププログラムによるインストールは不要です。
+初回実行時に lib\ffmpeg.zip が自動的に lib\ffmpeg\ フォルダへ展開されます。
+
+【アンインストール方法】
+展開したフォルダ（to_wav.bat や lib フォルダなどの同梱ファイル）を
+削除するだけでアンインストールできます。
+アンインストーラーの実行やレジストリの操作は不要です。
+
+【基本的な使い方】
+1. 変換したいメディアファイル（動画・音声など）を用意します。
+2. ファイルを to_wav.bat にドラッグ＆ドロップします。
+3. 初回実行時は、同梱の lib\ffmpeg.zip が自動的に展開されます。
+4. 変換が実行され、元ファイルと同じフォルダに「<元ファイル名>.wav」が生成されます。
+5. 完了メッセージが表示されたら、キーを押してウィンドウを閉じます。
+
+【ファイルの取り扱い・プライバシー】
+メディアファイルの変換処理はPC内で完結します。
+ファイルを外部サーバーへ送信することはありません。
+
+【ライセンス・利用条件】
+本ソフトウェア（バッチファイル部分）はMIT Licenseのもと、
+個人・法人を問わず無料で利用できます。
+詳細は同梱の LICENSE をご覧ください。
+
+本ソフトウェアのライセンスおよび利用条件は、今後のバージョンで
+変更される場合があります。変更後のライセンスおよび利用条件は、
+原則として変更後に配布されるバージョンに適用されます。
+
+また、本ソフトウェアはexecを使用してGPL（GNU General Public License v3）の
+FFmpegを外部アプリケーションとして呼び出しており、呼び出し元のバッチファイルと
+2つの別々のプログラムとして配布しています。
+
+FFmpegのライセンス本文は、lib\ffmpeg.zip 内の ffmpeg\LICENSE.txt を
+ご覧ください。
+
+FFmpegのソースコードは以下で配布されています。
 https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2023-08-14-12-53
 
-execを使用したGPLの利用については以下で解説されています。
-
+execを使用したGPLプログラムの利用については以下で解説されています。
 https://www.gnu.org/licenses/gpl-faq.ja.html#GPLPlugins
+
+【利用上の注意】
+・元のファイルを残したい場合は、事前にバックアップを作成してください。
+・出力先に同名のWAVファイルが既に存在する場合は、上書き確認が表示されます。
+  （入力元がWAVファイルの場合、同名での変換はできません）
+・大きなファイルや再生時間の長いメディアの変換には時間がかかることがあります。
+・フォルダ名やファイル名に半角スペースや一部記号が含まれる場合、
+  正常に動作しないことがあります。
+・書き出したWAVファイルは、利用前に再生して内容をご確認ください。
+
+【関連サイト】
+作者ブログ： https://blog.natade.net/
+GitHub： https://github.com/natade0
+リポジトリ： https://github.com/natade0/to_wav
+X : https://x.com/natadea
+
+【更新履歴】
+
+■ 1.0.0(2023/08/15)
+リリース
