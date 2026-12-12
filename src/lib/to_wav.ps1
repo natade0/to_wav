@@ -74,7 +74,11 @@ if ($targets.Count -eq 0) {
     exit 0
 }
 
-$libDir = $PSScriptRoot
+$libDir = if (-not [string]::IsNullOrWhiteSpace($env:TO_WAV_LIB_DIR)) {
+    $env:TO_WAV_LIB_DIR
+} else {
+    $PSScriptRoot
+}
 $ffmpegExe = Join-Path $libDir "ffmpeg\ffmpeg.exe"
 $ffmpegZip = Join-Path $libDir "ffmpeg.zip"
 
